@@ -1,9 +1,20 @@
 #include <riscv.h>
 
+    .altmacro
+    .align 2
     .macro SAVE_ALL
+    LOCAL _restore_kernel_sp
+    LOCAL _save_context
 
-    csrw sscratch, sp
+    # If coming from userspace, preserve the user stack pointer and load
+    # the kernel stack pointer. If we came from the kernel, sscratch
+    # will contain 0, and we should continue on the current stack.
+    csrrw sp, sscratch, sp
+    bnez sp, _save_context
 
+_restore_kernel_sp:
+    csrr sp, sscratch
+_save_context:
     addi sp, sp, -36 * REGBYTES
     # save x registers
     STORE x0, 0*REGBYTES(sp)
@@ -38,13 +49,13 @@
     STORE x30, 30*REGBYTES(sp)
     STORE x31, 31*REGBYTES(sp)
 
-    # get sr, epc, badvaddr, cause
+    # get sr, epc, tval, cause
     # Set sscratch register to 0, so that if a recursive exception
     # occurs, the exception vector knows it came from the kernel
     csrrw s0, sscratch, x0
     csrr s1, sstatus
     csrr s2, sepc
-    csrr s3, sbadaddr
+    csrr s3, 0x143
     csrr s4, scause
 
     STORE s0, 2*REGBYTES(sp)
@@ -56,10 +67,20 @@
 
     .macro RESTORE_ALL
 
-    #lab3 function1 2414132
-    # Restore writable return CSRs before reloading their temporary registers.
+    #lab3：填写你在lab3中实现的代码，并进行修改补充
+    LOCAL _return_to_kernel
+    LOCAL _restore_csrs
     LOAD s1, 32*REGBYTES(sp)
     LOAD s2, 33*REGBYTES(sp)
+    # A U-mode return publishes this process's kernel stack for the next trap.
+    andi t0, s1, SSTATUS_SPP
+    bnez t0, _return_to_kernel
+    addi t0, sp, 36 * REGBYTES
+    csrw sscratch, t0
+    j _restore_csrs
+_return_to_kernel:
+    csrw sscratch, zero
+_restore_csrs:
     csrw sstatus, s1
     csrw sepc, s2
     LOAD x1, 1*REGBYTES(sp)
@@ -94,17 +115,15 @@
     LOAD x31, 31*REGBYTES(sp)
     # x2 contains the original SP saved via sscratch; restore it last.
     LOAD x2, 2*REGBYTES(sp)
-
     .endm
 
     .globl __alltraps
-    .align(2)
 __alltraps:
     SAVE_ALL
 
-    #lab3 function1 2414132
+    #lab3:填写你在lab3中实现的代码
     mv a0, sp
-    jal trap
+    call trap
     # sp should be the same as before "jal trap"
 
     .globl __trapret
@@ -112,3 +131,9 @@ __trapret:
     RESTORE_ALL
     # return from supervisor call
     sret
+ 
+    .globl forkrets
+forkrets:
+    # set stack to this new process's trapframe
+    move sp, a0
+    j __trapret

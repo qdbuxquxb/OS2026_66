@@ -1,0 +1,46 @@
+add symbol table from file "obj/__user_exit.out"
+0x0000000000001000 in ?? ()
+Hardware assisted breakpoint 1 at 0x800160: file user/libs/syscall.c, line 14.
+
+Breakpoint 1, syscall (num=2, arg1=0, arg2=0, arg3=0, arg4=0) at user/libs/syscall.c:14
+14	    asm volatile("ecall" : "+r"(a0) : "r"(a1), "r"(a2), "r"(a3), "r"(a4),
+USER BEFORE ECALL
+=> 0x800160 <sys_fork+12>:	ecall
+pc             0x800160	0x800160 <sys_fork+12>
+a0             0x2	2
+sp             0x7fffffd0	0x7fffffd0
+0xffffffffc0200ca4 in __alltraps () at kern/trap/trapentry.S:122
+122	    SAVE_ALL
+SUPERVISOR TRAP ENTRY
+=> 0xffffffffc0200ca4 <__alltraps+4>:	bnez	sp,0xffffffffc0200cac <__alltraps+12>
+pc             0xffffffffc0200ca4	0xffffffffc0200ca4 <__alltraps+4>
+scause         0x8	8
+sepc           0x800160	8388960
+sstatus        0x40020	262176
+sscratch       0x7fffffd0	2147483600
+Hardware assisted breakpoint 2 at 0xffffffffc02055e4: file kern/syscall/syscall.c, line 94.
+
+Breakpoint 2, syscall () at kern/syscall/syscall.c:94
+94	    struct trapframe *tf = current->tf;
+KERNEL DISPATCH
+$1 = 0x800164
+$2 = 2
+Hardware assisted breakpoint 3 at 0xffffffffc0200d70: file kern/trap/trapentry.S, line 133.
+
+Breakpoint 3, __trapret () at kern/trap/trapentry.S:133
+133	    sret
+SUPERVISOR BEFORE SRET
+=> 0xffffffffc0200d70 <__trapret+96>:	sret
+pc             0xffffffffc0200d70	0xffffffffc0200d70 <__trapret+96>
+a0             0x3	3
+sepc           0x800164	8388964
+sstatus        0x40020	262176
+sscratch       0xffffffffc04c7000	-1068732416
+sys_fork () at user/libs/syscall.c:16
+16	    return (int)a0;
+USER AFTER SRET
+=> 0x800164 <sys_fork+16>:	sext.w	a0,a0
+pc             0x800164	0x800164 <sys_fork+16>
+a0             0x3	3
+sp             0x7fffffd0	0x7fffffd0
+[Inferior 1 (process 1) detached]

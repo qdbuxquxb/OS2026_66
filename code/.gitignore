@@ -1,6 +1,5 @@
-bin/
-obj/
-__pycache__/
-*.pyc
-.qemu*.out
+/bin/
+/obj/
 .gdb.in
+.qemu.out
+__pycache__/

@@ -1,0 +1,33 @@
+add symbol table from file "obj/__user_cowcheck.out"
+0x0000000000001000 in ?? ()
+Hardware assisted breakpoint 1 at 0xffffffffc0203e9e: file kern/mm/vmm.c, line 244.
+Hardware assisted breakpoint 2 at 0xffffffffc0205150: file kern/process/proc.c, line 795.
+COW pid=2 va=0x802000 pte=0x20132dd3 ppn=0x804cb refs=2
+#0  resolve_cow (mm=0xffffffffc04c1370, addr=8396800) at kern/mm/vmm.c:244
+#1  0xffffffffc0200ba4 in exception_handler (tf=0xffffffffc04c6ee0) at kern/trap/trap.c:115
+#2  0xffffffffc0200c3e in trap_dispatch (tf=<optimized out>) at kern/trap/trap.c:138
+COW pid=2 va=0x801000 pte=0x20132913 ppn=0x804ca refs=1
+#0  resolve_cow (mm=mm@entry=0xffffffffc04c1370, addr=addr@entry=8392704) at kern/mm/vmm.c:244
+#1  0xffffffffc02040de in copy_to_user (mm=0xffffffffc04c1370, dst=dst@entry=0x801000 <status>, src=src@entry=0xffffffffc04c1568, len=len@entry=4) at kern/mm/vmm.c:318
+#2  0xffffffffc0204ede in do_wait (pid=3, code_store=0x801000 <status>) at kern/process/proc.c:733
+COW pid=4 va=0x802000 pte=0x20175153 ppn=0x805d4 refs=2
+#0  resolve_cow (mm=0xffffffffc04c15a0, addr=8396800) at kern/mm/vmm.c:244
+#1  0xffffffffc0200ba4 in exception_handler (tf=0xffffffffc05ceee0) at kern/trap/trap.c:115
+#2  0xffffffffc0200c3e in trap_dispatch (tf=<optimized out>) at kern/trap/trap.c:138
+COW pid=2 va=0x801000 pte=0x201329d3 ppn=0x804ca refs=1
+#0  resolve_cow (mm=mm@entry=0xffffffffc04c1370, addr=addr@entry=8392704) at kern/mm/vmm.c:244
+#1  0xffffffffc02040de in copy_to_user (mm=0xffffffffc04c1370, dst=dst@entry=0x801000 <status>, src=src@entry=0xffffffffc04c1568, len=len@entry=4) at kern/mm/vmm.c:318
+#2  0xffffffffc0204ede in do_wait (pid=4, code_store=0x801000 <status>) at kern/process/proc.c:733
+COW pid=2 va=0x802000 pte=0x201751d3 ppn=0x805d4 refs=1
+#0  resolve_cow (mm=0xffffffffc04c1370, addr=8396800) at kern/mm/vmm.c:244
+#1  0xffffffffc0200ba4 in exception_handler (tf=0xffffffffc04c6ee0) at kern/trap/trap.c:115
+#2  0xffffffffc0200c3e in trap_dispatch (tf=<optimized out>) at kern/trap/trap.c:138
+COW pid=2 va=0x801000 pte=0x201329d3 ppn=0x804ca refs=2
+#0  resolve_cow (mm=mm@entry=0xffffffffc04c1370, addr=addr@entry=8392704) at kern/mm/vmm.c:244
+#1  0xffffffffc02040de in copy_to_user (mm=0xffffffffc04c1370, dst=dst@entry=0x801000 <status>, src=src@entry=0xffffffffc04c1798, len=len@entry=4) at kern/mm/vmm.c:318
+#2  0xffffffffc0204ede in do_wait (pid=6, code_store=0x801000 <status>) at kern/process/proc.c:733
+
+Breakpoint 2, init_main (arg=<optimized out>) at kern/process/proc.c:795
+795	    cprintf("init check memory pass.\n");
+USER TESTS RETIRED
+[Inferior 1 (process 1) detached]

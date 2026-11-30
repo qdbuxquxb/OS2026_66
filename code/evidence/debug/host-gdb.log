@@ -1,0 +1,38 @@
+Breakpoint 1 at 0x397ec9: file /home/ctf/tools/qemu-build/qemu-4.1.1/target/riscv/insn_trans/trans_privileged.inc.c, line 24.
+Breakpoint 2 at 0x397f66: file /home/ctf/tools/qemu-build/qemu-4.1.1/target/riscv/insn_trans/trans_privileged.inc.c, line 46.
+Breakpoint 3 at 0x39a6c0: file /home/ctf/tools/qemu-build/qemu-4.1.1/target/riscv/op_helper.c, line 39.
+Breakpoint 4 at 0x39c4a6: file /home/ctf/tools/qemu-build/qemu-4.1.1/target/riscv/cpu_helper.c, line 555.
+Breakpoint 5 at 0x39c60f: file /home/ctf/tools/qemu-build/qemu-4.1.1/target/riscv/cpu_helper.c, line 566.
+Breakpoint 6 at 0x39a8a4: file /home/ctf/tools/qemu-build/qemu-4.1.1/target/riscv/op_helper.c, line 76.
+Breakpoint 7 at 0x39aa7f: file /home/ctf/tools/qemu-build/qemu-4.1.1/target/riscv/op_helper.c, line 101.
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib/x86_64-linux-gnu/libthread_db.so.1".
+[New Thread 0x7ffff6287640 (LWP 21831)]
+[New Thread 0x7ffff5a05640 (LWP 21849)]
+[Switching to Thread 0x7ffff5a05640 (LWP 21849)]
+TCG trans_sret guest_pc=0xffffffffc0200d70
+TCG trans_ecall guest_pc=0x800160
+#0  trans_ecall (ctx=0x7ffff5a04520, a=0x7ffff5a04420) at /home/ctf/tools/qemu-build/qemu-4.1.1/target/riscv/insn_trans/trans_privileged.inc.c:24
+#1  0x00005555558e5a8d in decode_insn32 (ctx=0x7ffff5a04520, insn=115) at target/riscv/decode_insn32.inc.c:1614
+#2  0x00005555558ee0d5 in decode_opc (ctx=0x7ffff5a04520) at /home/ctf/tools/qemu-build/qemu-4.1.1/target/riscv/translate.c:746
+ecall helper exception=8 priv=0 pc=0x800160 a0=2
+#0  helper_raise_exception (env=0x5555562bd830, exception=8) at /home/ctf/tools/qemu-build/qemu-4.1.1/target/riscv/op_helper.c:39
+#1  0x00007fffee000124 in code_gen_buffer ()
+#2  0x000055555585b09b in cpu_tb_exec (cpu=0x5555562b4e20, itb=0x7fffee000040 <code_gen_buffer+19>) at /home/ctf/tools/qemu-build/qemu-4.1.1/accel/tcg/cpu-exec.c:173
+S trap branch cause=8 priv=0 stvec=0xffffffffc0200ca0 medeleg=0xb109
+S trap pending mode switch scause=0x8 sepc=0x800160 target_pc=0xffffffffc0200ca0
+sret helper priv=1 sepc=0x800164 status=0x40020 a0=3
+#0  helper_sret (env=0x5555562bd830, cpu_pc_deb=18446744072637910384) at /home/ctf/tools/qemu-build/qemu-4.1.1/target/riscv/op_helper.c:76
+#1  0x00007fffee000122 in code_gen_buffer ()
+#2  0x000055555585b09b in cpu_tb_exec (cpu=0x5555562b4e20, itb=0x7fffee000040 <code_gen_buffer+19>) at /home/ctf/tools/qemu-build/qemu-4.1.1/accel/tcg/cpu-exec.c:173
+sret finished priv=0 retpc=0x800164 status=0x40002
+sret helper priv=1 sepc=0x800164 status=0x40020 a0=3
+#0  helper_sret (env=0x5555562bd830, cpu_pc_deb=18446744072637910384) at /home/ctf/tools/qemu-build/qemu-4.1.1/target/riscv/op_helper.c:76
+#1  0x00007fffee01274f in code_gen_buffer ()
+#2  0x000055555585b09b in cpu_tb_exec (cpu=0x5555562b4e20, itb=0x7fffee011f80 <code_gen_buffer+73555>) at /home/ctf/tools/qemu-build/qemu-4.1.1/accel/tcg/cpu-exec.c:173
+sret finished priv=0 retpc=0x800164 status=0x40002
+[Thread 0x7ffff5a05640 (LWP 21849) exited]
+[Thread 0x7ffff6e46d40 (LWP 21778) exited]
+[Thread 0x7ffff6287640 (LWP 21831) exited]
+[New process 21778]
+[Inferior 1 (process 21778) exited normally]
